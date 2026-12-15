@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazing Chinese 3</title>
+  <style>
+    :root{--ink:#24362d;--muted:#607368;--green:#367a52;--light:#eff7ed;--line:#cfe3d2;--coral:#f5a894;--cream:#fffaf2;--wrong:#b64e43;--right:#257145}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f6f0;color:var(--ink);font-family:"Times New Roman",serif;font-size:18px;line-height:1.5}
+    .zh,.word,.question,.bank,.blank,.classifier-option{font-family:KaiTi,"STKaiti","Kaiti SC","Noto Serif CJK SC",serif}
+    .choice{font-family:"Times New Roman",serif}
+    .shell{max-width:1120px;margin:auto;padding:28px 24px 80px}
+    header{position:relative;overflow:hidden;padding:44px 48px 46px;border-radius:28px;background:linear-gradient(135deg,#e4f2dc 0%,#f9f7e9 59%,#fce5d8 100%);border:1px solid #d5e7cc;box-shadow:0 12px 35px #48664a15}
+    header:after{content:"词";position:absolute;right:35px;top:-50px;font:220px KaiTi,serif;color:#5a9a6220;pointer-events:none}
+    .eyebrow{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:bold}h1{font-size:clamp(38px,6vw,67px);line-height:1.06;margin:9px 0 0;letter-spacing:-.03em;font-weight:normal}nav{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+    nav a{color:var(--green);text-decoration:none;border:1px solid var(--line);border-radius:999px;background:#fff;padding:8px 16px;font-size:16px}nav a:hover{background:var(--light)}
+    section{background:#fff;border:1px solid #e4e9df;border-radius:24px;padding:31px 34px;margin:22px 0;box-shadow:0 6px 24px #334e3510}
+    .section-top{display:flex;align-items:flex-start;gap:17px;margin-bottom:20px}.number{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#d9eed7;color:var(--green);font-size:19px;font-weight:bold}
+    h2{margin:0;font-size:27px;font-weight:normal;line-height:1.2}.instruction{margin:6px 0 0;color:var(--muted);font-size:17px}.instruction .zh{font-size:20px;color:var(--ink)}
+    .pinyin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pin-card{border:1px solid var(--line);border-radius:17px;padding:15px 16px;background:#fbfdf9}.pin-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.index{font-size:14px;color:#71927c;min-width:28px}.word{font-size:29px;line-height:1.2}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.choice{display:block;cursor:pointer;text-align:center;border:1px solid #d8e6d9;border-radius:9px;background:#fff;padding:7px 3px;font-size:18px;line-height:1.2}.choice input{position:absolute;opacity:0}.choice:has(input:checked){background:#e2f2dd;border-color:#5c9d6c;box-shadow:inset 0 0 0 1px #5c9d6c}.choice:hover{border-color:#68a578}.pin-card.correct,.sentence.correct,.measure-row.correct{border-color:#68ae7d;background:#f3fbf3}.pin-card.incorrect,.sentence.incorrect,.measure-row.incorrect{border-color:#e0a19a;background:#fff6f4}
+    .set{border-top:1px solid #e6eee5;padding:20px 0 5px}.set:first-child{border-top:0;padding-top:0}.set-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}.set-label{background:#e8f3e7;color:#386b4c;border-radius:999px;padding:3px 12px;font-size:16px}.bank{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}.bank span{background:#f4f6e8;border:1px solid #e1e9ce;padding:4px 11px;border-radius:8px;font-size:20px}
+    .sentence{padding:9px 13px;margin:6px 0;border:1px solid transparent;border-radius:10px;font-size:23px;line-height:1.85}.blank{width:128px;border:0;border-bottom:2px solid #78a783;background:#f4faf3;border-radius:5px 5px 0 0;padding:2px 6px;text-align:center;color:var(--ink);font-size:22px;outline:none}.blank:focus{border-bottom-color:#236b42;background:#ebf7e9}.measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.measure-row{display:flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font-size:24px;min-width:0}.measure-row select{font-family:KaiTi,"STKaiti",serif;font-size:22px;color:var(--ink);background:#f3faf2;border:1px solid #c5dec8;border-radius:8px;padding:4px 6px;min-width:67px}.measure-row .noun{white-space:nowrap}.questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.qcard{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fcfdf9}.question{font-size:23px;line-height:1.45;min-height:67px}.qcard textarea{display:block;width:100%;height:78px;resize:vertical;margin-top:12px;border:1px solid #cbdccc;border-radius:10px;background:#fff;color:var(--ink);font:21px KaiTi,"STKaiti",serif;padding:10px;outline:none}.qcard textarea:focus{border-color:#569e6a;box-shadow:0 0 0 3px #8fca9930}
+    .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px}.button{border:0;border-radius:11px;padding:10px 20px;background:var(--green);color:white;cursor:pointer;font:18px "Times New Roman",serif}.button:hover{background:#245d3c}.button.secondary{color:var(--green);background:#eaf4e8}.feedback{color:var(--green);font-size:17px;min-height:1.5em}.note{font-size:15px;color:var(--muted);margin:7px 0 0}
+    @media(max-width:720px){.shell{padding:16px 12px 50px}header{padding:30px 25px}.pinyin-grid,.measure-grid,.questions{grid-template-columns:1fr}section{padding:24px 18px}.sentence{font-size:21px}.blank{width:108px}}
+    @media print{body{background:#fff}.shell{max-width:none;padding:0}header,section{box-shadow:none;break-inside:avoid}nav,.actions,.feedback,.note{display:none}.pinyin-grid,.questions,.measure-grid{grid-template-columns:repeat(2,1fr)}.qcard textarea{height:65px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header><div class="eyebrow">Лексика</div><h1>Amazing Chinese 3</h1></header>
+  <nav aria-label="Разделы">
+    <a href="#pinyin">01 · 选拼音</a><a href="#cloze">02 · 填空</a><a href="#measure">03 · 量词</a><a href="#questions">04 · 回答问题</a>
+  </nav>
+
+  <section id="pinyin"><div class="section-top"><div class="number">01</div><div><h2><span class="zh">选择正确的拼音</span> · Выбери правильный пиньинь</h2><p class="instruction"><span class="zh">读词语，选择声调正确的拼音。</span><br>Прочитай слово и выбери пиньинь с правильными тонами.</p></div></div><div id="pinyin-grid" class="pinyin-grid"></div><div class="actions"><button class="button" data-check="pinyin">Проверить</button><span class="feedback" id="pinyin-feedback" aria-live="polite"></span></div></section>
+
+  <section id="cloze"><div class="section-top"><div class="number">02</div><div><h2><span class="zh">选词填空</span> · Вставь слова в пропуски</h2><p class="instruction"><span class="zh">从每组词语中选择合适的词，填入句子。每个词只用一次。</span><br>Выбери подходящие слова из набора над каждой группой. Каждое слово используй один раз.</p></div></div><div id="cloze-sets"></div><div class="actions"><button class="button" data-check="cloze">Проверить</button><span class="feedback" id="cloze-feedback" aria-live="polite"></span></div></section>
+
+  <section id="measure"><div class="section-top"><div class="number">03</div><div><h2><span class="zh">选择合适的量词</span> · Вставь подходящее счётное слово</h2><p class="instruction"><span class="zh">根据后面的名词，选择合适的量词。</span><br>Подбери к каждому существительному подходящее счётное слово из списка.</p></div></div><div id="measure-grid" class="measure-grid"></div><div class="actions"><button class="button" data-check="measure">Проверить</button><span class="feedback" id="measure-feedback" aria-live="polite"></span></div></section>
+
+  <section id="questions"><div class="section-top"><div class="number">04</div><div><h2><span class="zh">回答问题</span> · Ответь на вопросы</h2><p class="instruction"><span class="zh">读问题，用中文写出自己的回答。尽量使用学过的新词。</span><br>Прочитай вопросы и ответь по-китайски. Старайся использовать новую лексику.</p></div></div><div id="questions-grid" class="questions"></div><p class="note">Ответы в этом разделе сохраняются в браузере автоматически.</p></section>
+</div>
+<script>
+  const vocabulary = [
+    ['母亲节','mǔ qīn jié'],['传统','chuán tǒng'],['服装','fú zhuāng'],['旗袍','qí páo'],['差不多','chà bu duō'],['百货商场','bǎi huò shāng chǎng'],['唐装','táng zhuāng'],
+    ['网购','wǎng gòu'],['平时','píng shí'],['购物','gòu wù'],['门口','mén kǒu'],['手表','shǒu biǎo'],['台灯','tái dēng'],['眼镜','yǎn jìng'],['杂志','zá zhì'],['卖','mài'],['价钱','jià qián'],['尤其','yóu qí'],['减价','jiǎn jià'],['质量','zhì liàng'],['怎么办','zěn me bàn'],['退货','tuì huò'],['好处','hǎo chù'],
+    ['尺子','chǐ zi'],['项链','xiàng liàn'],
+    ['件','jiàn'],['本','běn'],['条','tiáo'],['个','gè'],['支','zhī'],['块','kuài'],['顶','dǐng'],['盒','hé'],['台','tái'],['把','bǎ'],['副','fù']
+  ];
+  const clozeSets = [
+    {bank:['母亲节','传统','服装','旗袍','唐装'],sentences:[
+      ['下个周末是____，我想给妈妈买一件礼物。','母亲节'],
+      ['这家店卖各种____，从衬衫到外套都有。','服装'],
+      ['她穿的这件____很漂亮，是中国传统女装。','旗袍'],
+      ['爸爸想买一件____，春节时穿。','唐装'],
+      ['我们可以从衣服了解一个国家的____文化。','传统']]},
+    {bank:['差不多','百货商场','网购','平时','购物'],sentences:[
+      ['我____七点起床，周末才会睡得晚。','平时'],
+      ['在网上买东西叫____。','网购'],
+      ['这家____有很多商店，还能在里面吃饭。','百货商场'],
+      ['我们周末一起去____，买些需要的东西吧。','购物'],
+      ['这两件衣服的价钱____，都要两百多块。','差不多']]},
+    {bank:['手表','台灯','眼镜','杂志','门口'],sentences:[
+      ['桌子上有一盏____，晚上看书时可以用。','台灯'],
+      ['他看不清黑板，所以戴上了____。','眼镜'],
+      ['这本____里有很多关于服装的文章。','杂志'],
+      ['商店____有很多人在等开门。','门口'],
+      ['妈妈送我一块____，我每天都戴着它。','手表']]},
+    {bank:['卖','价钱','尤其','减价','质量'],sentences:[
+      ['这家小店____很多中国传统服装。','卖'],
+      ['买东西以前，我想先问问____。','价钱'],
+      ['这条裙子今天____，比昨天便宜。','减价'],
+      ['这件衣服虽然贵，但是____很好。','质量'],
+      ['我喜欢中国传统服装，____喜欢旗袍。','尤其']]},
+    {bank:['怎么办','退货','好处','尺子','项链'],sentences:[
+      ['我买的衣服太小了，现在____？','怎么办'],
+      ['这件衣服有问题，我想去商店____。','退货'],
+      ['网购有很多____，比如不用出门。','好处'],
+      ['请给我一把____，我要量一下桌子。','尺子'],
+      ['她脖子上戴着一条漂亮的____。','项链']]}
+  ];
+  const measureItems = [['件','衣服'],['本','杂志'],['条','项链'],['个','苹果'],['支','铅笔'],['块','手表'],['顶','帽子'],['盒','饼干'],['台','台灯'],['把','尺子'],['副','眼镜']];
+  const questions = [
+    '母亲节快到了，你想送妈妈什么礼物？为什么？',
+    '你喜欢旗袍还是唐装？你觉得它们适合什么时候穿？',
+    '你平时喜欢去百货商场购物，还是喜欢网购？',
+    '网购有什么好处？你觉得有什么不方便的地方？',
+    '如果你买的衣服质量不好，你会怎么办？',
+    '你买东西的时候，先看价钱还是先看质量？为什么？',
+    '你买过减价的东西吗？买了什么？',
+    '你家门口附近有什么商店？它们卖什么？',
+    '你平时看杂志吗？你喜欢看什么样的杂志？',
+    '你戴手表或者眼镜吗？它们对你有什么用？',
+    '如果朋友想买一件中国传统服装，你会给他什么建议？',
+    '你买过东西以后退货吗？为什么？'
+  ];
+  const $ = (s,p=document)=>p.querySelector(s);
+  const make = (tag,className,text)=>{const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=text;return e};
+  const toneSets = ['āáǎà','ēéěè','īíǐì','ōóǒò','ūúǔù','ǖǘǚǜ'];
+  function toneVariants(pinyin){
+    const syllables=pinyin.split(' '), changes=[];
+    syllables.forEach((s,i)=>{for(const set of toneSets){for(let j=0;j<4;j++){const pos=s.indexOf(set[j]);if(pos>=0){for(let delta=1;delta<4;delta++){const copy=syllables.slice();copy[i]=s.slice(0,pos)+set[(j+delta)%4]+s.slice(pos+1);changes.push(copy.join(' '))}return}}}});
+    const picked=[], order=[0,3,6,9,1,4,7,10,2,5,8,11];
+    for(const n of order){if(changes[n]&&!picked.includes(changes[n]))picked.push(changes[n]);if(picked.length===3)break}
+    const options=[pinyin,...picked], offset=vocabulary.findIndex(x=>x[1]===pinyin)%4;
+    return options.slice(offset).concat(options.slice(0,offset));
+  }
+  function renderPinyin(){const root=$('#pinyin-grid');vocabulary.forEach(([word,pinyin],i)=>{const card=make('div','pin-card');card.dataset.answer=pinyin;const head=make('div','pin-head');head.append(make('span','index',String(i+1).padStart(2,'0')),make('span','word',word));card.append(head);const choices=make('div','choices');toneVariants(pinyin).forEach((option,j)=>{const label=make('label','choice');const input=make('input');input.type='radio';input.name='pin'+i;input.value=option;input.setAttribute('aria-label',option);label.append(input,document.createTextNode(option));choices.append(label)});card.append(choices);root.append(card)})}
+  function renderCloze(){const root=$('#cloze-sets');let n=0;clozeSets.forEach((set,si)=>{const box=make('div','set');const heading=make('div','set-head');heading.append(make('span','set-label',String(si+1).padStart(2,'0')));const bank=make('div','bank');set.bank.forEach(w=>bank.append(make('span','',w)));heading.append(bank);box.append(heading);set.sentences.forEach(([sentence,answer])=>{n++;const row=make('div','sentence zh');row.dataset.answer=answer;row.append(make('span','index',String(n).padStart(2,'0')+'  '));const [before,after]=sentence.split('____');row.append(document.createTextNode(before));const input=make('input','blank');input.type='text';input.autocomplete='off';input.spellcheck=false;input.setAttribute('aria-label','Пропуск '+n);row.append(input,document.createTextNode(after));box.append(row)});root.append(box)})}
+  function renderMeasures(){const root=$('#measure-grid');const options=measureItems.map(x=>x[0]);measureItems.forEach(([measure,noun],i)=>{const row=make('div','measure-row zh');row.dataset.answer=measure;row.append(make('span','index',String(i+1).padStart(2,'0')),document.createTextNode('一'));const select=make('select','classifier-option');select.setAttribute('aria-label','Счётное слово для '+noun);const empty=make('option','', '—');empty.value='';select.append(empty);options.forEach(o=>{const el=make('option','',o);el.value=o;select.append(el)});row.append(select,make('span','noun',noun));root.append(row)})}
+  function renderQuestions(){const root=$('#questions-grid');questions.forEach((q,i)=>{const card=make('div','qcard');card.append(make('div','question zh',String(i+1)+'. '+q));const textarea=make('textarea');textarea.setAttribute('aria-label','Ответ на вопрос '+(i+1));try{textarea.value=localStorage.getItem('ac3-answer-'+i)||'';textarea.addEventListener('input',()=>{try{localStorage.setItem('ac3-answer-'+i,textarea.value)}catch(e){}})}catch(e){}card.append(textarea);root.append(card)})}
+  function check(section){let rows,read;if(section==='pinyin'){rows=[...document.querySelectorAll('.pin-card')];read=r=>r.querySelector('input:checked')?.value||''}else if(section==='cloze'){rows=[...document.querySelectorAll('.sentence')];read=r=>r.querySelector('input').value.trim().replace(/\s+/g,'')}else{rows=[...document.querySelectorAll('.measure-row')];read=r=>r.querySelector('select').value}
+    let correct=0,answered=0;rows.forEach(row=>{const value=read(row);row.classList.remove('correct','incorrect');if(value){answered++;if(value===row.dataset.answer){correct++;row.classList.add('correct')}else row.classList.add('incorrect')}});
+    const feedback=$('#'+section+'-feedback');feedback.textContent=`Верно: ${correct} из ${rows.length}. Заполнено: ${answered} из ${rows.length}.`;
+  }
+  renderPinyin();renderCloze();renderMeasures();renderQuestions();document.querySelectorAll('[data-check]').forEach(button=>button.addEventListener('click',()=>check(button.dataset.check)));
+</script>
+</body>
+</html>
