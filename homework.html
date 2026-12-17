@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazing Chinese 3 — домашнее задание</title>
+  <style>
+    :root{--ink:#24362d;--muted:#607368;--green:#367a52;--line:#cfe3d2;--wrong:#b64e43;--right:#257145}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#f8f6f0;color:var(--ink);font:18px/1.5 "Times New Roman",serif}
+    .zh,.character,.phrase,.bank,.measure-row select{font-family:KaiTi,"STKaiti","Kaiti SC","Noto Serif CJK SC",serif}
+    .shell{max-width:1080px;margin:auto;padding:28px 24px 80px}
+    header{position:relative;overflow:hidden;padding:43px 48px 45px;border:1px solid #d5e7cc;border-radius:28px;background:linear-gradient(135deg,#e4f2dc 0%,#f9f7e9 59%,#fce5d8 100%);box-shadow:0 12px 35px #48664a15}
+    header:after{content:"字";position:absolute;right:35px;top:-50px;color:#5a9a6220;font:220px KaiTi,serif;pointer-events:none}
+    .eyebrow{position:relative;z-index:1;color:var(--green);font-size:15px;font-weight:bold;letter-spacing:.18em;text-transform:uppercase}
+    h1{position:relative;z-index:1;margin:8px 0 0;font-size:clamp(38px,6vw,67px);font-weight:normal;line-height:1.06;letter-spacing:-.03em}
+    .subtitle{position:relative;z-index:1;margin:10px 0 0;font-size:21px;color:#597361}
+    nav{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+    nav a{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-size:16px;text-decoration:none}
+    nav a:hover{background:#eff7ed}
+    section{margin:22px 0;padding:31px 34px;border:1px solid #e4e9df;border-radius:24px;background:#fff;box-shadow:0 6px 24px #334e3510}
+    .section-top{display:flex;align-items:flex-start;gap:17px;margin-bottom:22px}
+    .number{display:grid;flex:none;place-items:center;width:42px;height:42px;border-radius:14px;background:#d9eed7;color:var(--green);font-size:19px;font-weight:bold}
+    h2{margin:0;font-size:27px;font-weight:normal;line-height:1.2}
+    .instruction{margin:6px 0 0;color:var(--muted);font-size:17px}
+    .instruction .zh{color:var(--ink);font-size:20px}
+    .stroke-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .stroke-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border:1px solid var(--line);border-radius:16px;background:#fbfdf9}
+    .character{font-size:39px;line-height:1.2}
+    .stroke-card input{width:65px;padding:7px 4px;border:1px solid #c5dec8;border-radius:9px;background:#f3faf2;color:var(--ink);font:21px "Times New Roman",serif;text-align:center}
+    input:focus,select:focus{outline:2px solid #6fae7b;outline-offset:2px}
+    input[type=number]{appearance:textfield;-moz-appearance:textfield}
+    input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+    .set{border-top:1px solid #e6eee5;padding:20px 0 5px}
+    .set:first-child{border-top:0;padding-top:0}
+    .set-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .set-label{flex:none;padding:3px 12px;border-radius:999px;background:#e8f3e7;color:#386b4c;font-size:16px}
+    .bank{display:flex;flex-wrap:wrap;gap:7px}
+    .bank span{padding:4px 11px;border:1px solid #e1e9ce;border-radius:8px;background:#f4f6e8;font-size:20px}
+    .phrase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .phrase{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fcfdf9;font-size:22px}
+    .item-number{flex:none;min-width:28px;color:#71927c;font:15px "Times New Roman",serif}
+    .phrase-text{flex:1;min-width:0}
+    .phrase select{width:112px;max-width:45%;padding:5px;border:1px solid #c5dec8;border-radius:8px;background:#f3faf2;color:var(--ink);font:21px KaiTi,"STKaiti","Kaiti SC",serif}
+    .measure-bank{margin:0 0 18px}
+    .measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .measure-row{display:flex;align-items:center;gap:9px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fcfdf9;font-size:24px}
+    .measure-row select{min-width:70px;padding:4px 6px;border:1px solid #c5dec8;border-radius:8px;background:#f3faf2;color:var(--ink);font-size:22px}
+    .correct{border-color:#68ae7d!important;background:#f3fbf3!important}
+    .incorrect{border-color:#e0a19a!important;background:#fff6f4!important}
+    .actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+    button{padding:10px 20px;border:0;border-radius:11px;background:var(--green);color:#fff;cursor:pointer;font:18px "Times New Roman",serif}
+    button:hover{background:#245d3c}
+    .feedback{min-height:1.5em;color:var(--green);font-size:17px}
+    .result-section{border-color:#b9d8bd;background:linear-gradient(135deg,#f3faf0,#fffaf2)}
+    .result-section h2{margin-bottom:5px}
+    .result-section p{margin:0;color:var(--muted)}
+    .result-box{display:none;margin-top:20px;padding:20px;border:1px solid #c5dec8;border-radius:18px;background:#fff}
+    .result-box.visible{display:block}
+    .result-title{font-size:18px;color:var(--green)}
+    .total-score{margin:2px 0 16px;font-size:clamp(38px,6vw,57px);line-height:1.1;color:var(--ink)}
+    .result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .result-item{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fbfdf9}
+    .result-item span{display:block;color:var(--muted);font-size:16px}
+    .result-item strong{display:block;font-size:25px;font-weight:normal}
+    .result-detail{margin-top:13px!important;font-size:16px}
+    @media(max-width:800px){.stroke-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:650px){.shell{padding:16px 12px 50px}header{padding:30px 25px}section{padding:24px 18px}.stroke-grid,.phrase-grid,.measure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phrase{font-size:20px}.phrase select{width:96px}}
+    @media(max-width:450px){.stroke-grid,.phrase-grid,.measure-grid,.result-grid{grid-template-columns:1fr}.stroke-card{max-width:240px}}
+    @media print{body{background:#fff}.shell{max-width:none;padding:0}header,section{box-shadow:none;break-inside:avoid}nav,.actions{display:none}.stroke-grid{grid-template-columns:repeat(4,1fr)}.phrase-grid,.measure-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header><div class="eyebrow">Лексика</div><h1>Amazing Chinese 3</h1><p class="subtitle">Домашнее задание</p></header>
+  <nav aria-label="Разделы">
+    <a href="#strokes">01 · 数笔画</a><a href="#phrases">02 · 搭配词语</a><a href="#measures">03 · 量词</a>
+  </nav>
+
+  <section id="strokes">
+    <div class="section-top"><div class="number">01</div><div><h2><span class="zh">数一数笔画</span> · Посчитайте черты</h2><p class="instruction"><span class="zh">数一数每个汉字有几画，填入数字。</span><br>Посчитайте количество черт в каждом иероглифе и впишите число.</p></div></div>
+    <div id="stroke-grid" class="stroke-grid"></div>
+    <div class="actions"><button type="button" data-check="strokes">Проверить</button><span id="strokes-feedback" class="feedback" aria-live="polite"></span></div>
+  </section>
+
+  <section id="phrases">
+    <div class="section-top"><div class="number">02</div><div><h2><span class="zh">搭配词语</span> · Соедините части словосочетаний</h2><p class="instruction"><span class="zh">选择合适的词语，组成词组或短句。每组的词语各用一次。</span><br>Выберите подходящее слово для каждого сочетания или короткой фразы. В каждой группе используйте каждое слово один раз.</p></div></div>
+    <div id="phrase-sets"></div>
+    <div class="actions"><button type="button" data-check="phrases">Проверить</button><span id="phrases-feedback" class="feedback" aria-live="polite"></span></div>
+  </section>
+
+  <section id="measures">
+    <div class="section-top"><div class="number">03</div><div><h2><span class="zh">选择合适的量词</span> · Вставьте счётные слова</h2><p class="instruction"><span class="zh">选择合适的量词，填入空格。每个量词只用一次。</span><br>Вставьте подходящее счётное слово. Каждое слово из списка используйте один раз.</p></div></div>
+    <div id="measure-bank" class="bank measure-bank"></div>
+    <div id="measure-grid" class="measure-grid"></div>
+    <div class="actions"><button type="button" data-check="measures">Проверить</button><span id="measures-feedback" class="feedback" aria-live="polite"></span></div>
+  </section>
+
+  <section id="results" class="result-section">
+    <h2>Итог</h2>
+    <p>Проверьте все задания и сделайте снимок экрана с результатом.</p>
+    <div class="actions"><button type="button" id="check-all">Проверить все задания</button></div>
+    <div id="result-box" class="result-box" aria-live="polite">
+      <div class="result-title">Amazing Chinese 3 · Домашнее задание</div>
+      <div id="total-score" class="total-score"></div>
+      <div id="result-grid" class="result-grid"></div>
+      <p id="result-detail" class="result-detail"></p>
+    </div>
+  </section>
+</div>
+<script>
+  const strokes=[['母',5],['节',5],['服',8],['装',12],['旗',14],['袍',10],['网',6],['购',8],['台',5],['灯',6],['卖',8],['质',8]];
+  const phraseSets=[
+    {bank:['母亲节','传统','服装','旗袍','唐装'],items:[['祝妈妈____快乐！','母亲节'],['中国____文化','传统'],['____有很多种，比如衬衫、裤子和外套。','服装'],['一种中国传统连衣裙：____','旗袍'],['一种中国传统上衣：____','唐装']]},
+    {bank:['差不多','百货商场','网购','平时','购物'],items:[['两件衣服的价钱____','差不多'],['附近的____','百货商场'],['喜欢在手机上____','网购'],['____很忙','平时'],['周末一起去____','购物']]},
+    {bank:['门口','手表','台灯','眼镜','杂志'],items:[['商店____','门口'],['手腕上的____','手表'],['书桌上的____','台灯'],['戴上____','眼镜'],['一本____','杂志']]},
+    {bank:['卖','价钱','尤其','减价','质量'],items:[['这家店____衣服','卖'],['衣服的____','价钱'],['____喜欢旗袍','尤其'],['今天____','减价'],['____很好','质量']]},
+    {bank:['怎么办','退货','好处','尺子','项链'],items:[['这件衣服不合适，____？','怎么办'],['去商店____','退货'],['网购的____','好处'],['一把____','尺子'],['一条____','项链']]}
+  ];
+  const measureItems=[['件','衣服'],['本','杂志'],['条','项链'],['个','台灯'],['支','铅笔'],['块','手表'],['顶','帽子'],['盒','饼干'],['把','尺子'],['副','眼镜']];
+  const $=(selector,parent=document)=>parent.querySelector(selector);
+  function element(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node}
+  function addOptions(select,words){const empty=element('option','','—');empty.value='';select.append(empty);words.forEach(word=>{const option=element('option','',word);option.value=word;select.append(option)})}
+  function renderStrokes(){const grid=$('#stroke-grid');strokes.forEach(([character,count],index)=>{const card=element('div','stroke-card');card.dataset.answer=String(count);const input=element('input');input.type='number';input.min='1';input.max='30';input.inputMode='numeric';input.setAttribute('aria-label','Количество черт: '+character);card.append(element('span','character',character),input);grid.append(card)})}
+  function renderPhrases(){const root=$('#phrase-sets');let number=0;phraseSets.forEach((set,index)=>{const group=element('div','set');const heading=element('div','set-head');heading.append(element('span','set-label',String(index+1).padStart(2,'0')));const bank=element('div','bank');set.bank.forEach(word=>bank.append(element('span','',word)));heading.append(bank);group.append(heading);const grid=element('div','phrase-grid');set.items.forEach(([text,answer])=>{number++;const row=element('div','phrase');row.dataset.answer=answer;row.append(element('span','item-number',String(number).padStart(2,'0')));const phrase=element('span','phrase-text');const parts=text.split('____');phrase.append(document.createTextNode(parts[0]));const select=element('select');select.setAttribute('aria-label','Слово для сочетания '+number);addOptions(select,set.bank);phrase.append(select,document.createTextNode(parts[1]));row.append(phrase);grid.append(row)});group.append(grid);root.append(group)})}
+  function renderMeasures(){const bank=$('#measure-bank'),grid=$('#measure-grid');const measures=measureItems.map(item=>item[0]);measures.forEach(word=>bank.append(element('span','zh',word)));measureItems.forEach(([answer,noun],index)=>{const row=element('div','measure-row zh');row.dataset.answer=answer;row.append(element('span','item-number',String(index+1).padStart(2,'0')),document.createTextNode('一'));const select=element('select');select.setAttribute('aria-label','Счётное слово для '+noun);addOptions(select,measures);row.append(select,element('span','',noun));grid.append(row)})}
+  function check(section){const selector={strokes:'.stroke-card',phrases:'.phrase',measures:'.measure-row'}[section];const rows=[...document.querySelectorAll(selector)];let correct=0,answered=0;rows.forEach(row=>{const control=row.querySelector('input,select');const value=control.value.trim();row.classList.remove('correct','incorrect');if(value){answered++;if(value===row.dataset.answer){correct++;row.classList.add('correct')}else row.classList.add('incorrect')}});$('#'+section+'-feedback').textContent=`Верно: ${correct} из ${rows.length}. Заполнено: ${answered} из ${rows.length}.`;return{correct,answered,total:rows.length}}
+  function showResults(){const sections=[['strokes','Черты'],['phrases','Сочетания'],['measures','Счётные слова']];const results=sections.map(([key,label])=>({label,...check(key)}));const total=results.reduce((sum,result)=>sum+result.total,0);const correct=results.reduce((sum,result)=>sum+result.correct,0);const answered=results.reduce((sum,result)=>sum+result.answered,0);$('#total-score').textContent=`${correct} из ${total}`;const grid=$('#result-grid');grid.replaceChildren();results.forEach(result=>{const item=element('div','result-item');item.append(element('span','',result.label),element('strong','',`${result.correct} / ${result.total}`));grid.append(item)});$('#result-detail').textContent=`Заполнено: ${answered} из ${total}. Результат: ${Math.round(correct/total*100)}%.`;$('#result-box').classList.add('visible');$('#results').scrollIntoView({behavior:'smooth',block:'start'})}
+  renderStrokes();renderPhrases();renderMeasures();document.querySelectorAll('[data-check]').forEach(button=>button.addEventListener('click',()=>check(button.dataset.check)));$('#check-all').addEventListener('click',showResults);
+</script>
+</body>
+</html>
