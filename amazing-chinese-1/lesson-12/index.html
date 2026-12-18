@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amazing Chinese 1 • Урок 12 • Закрепление лексики</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont/lxgwwenkai-regular.css">
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:0 16px 70px;max-width:950px;background:#faf7ee;color:#173f36;font:16px/1.45 system-ui,sans-serif}
 header,footer,.row,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -34,6 +35,13 @@ input{max-width:100%;text-align:center;margin-top:8px}details{margin-top:20px}su
 .err{background:#fff;margin:8px 0;border-radius:12px;padding:12px}strong{color:#12684c}
 #msg{color:#ae3e24}canvas.grid{flex:none;touch-action:none;width:108px;height:108px;display:block}
 @media(max-width:700px){nav span{display:none}header{font-size:17px}.hero{padding:19px}svg{width:39%}h1{font-size:6vw}.hero div{font-size:14px}.tag{font-size:11px}body{padding:0 10px 50px}.row{gap:9px}.options{width:100%;gap:5px}.options button{padding:8px;flex:auto}.pin button{min-width:0;font-size:16px}.word{font-size:27px}.count .options{width:65%}.grid{font-size:42px;width:62px;line-height:60px}.order button{flex:none}.order .options button{flex:none}nav{margin:12px 0}header small{font-size:13px}}
+
+:root{--kai:KaiTi,STKaiti,"Kaiti SC","LXGW WenKai",serif}
+[lang=zh],.word,.row:not(.pin) .options button,.tray button,.err,.pair span{font-family:var(--kai);font-weight:400}
+.row:not(.pin) .options button,.tray button{font-size:24px}
+h2[lang=zh]{font-size:clamp(24px,3vw,30px);letter-spacing:0;line-height:1.35;margin:10px 0}
+.taste i{font-size:34px}.write b{font:30px var(--kai)}
+.tray:empty:after{content:"…"}
 </style>
 <header><div><b>中</b> Amazing Chinese 1</div><small>Урок 12</small></header>
 <div class="hero"><span class="tag">Домашнее задание</span><h1>Закрепление<br>лексики</h1><div lang="zh">橙子有点儿酸</div>
@@ -50,33 +58,20 @@ input{max-width:100%;text-align:center;margin-top:8px}details{margin-top:20px}su
 <use href="#star" x="30" y="52"/><use href="#star" x="283" y="43"/><use href="#star" x="369" y="110"/></svg></div>
 <nav></nav><main></main><aside></aside>
 <script>
-const groups=[
-['Пиньинь','Подбери пиньинь','Выбери чтение каждого слова. Обрати внимание на тоны.',[
-['🍊 橙子','chéngzi','chénzi','chěngzi'],['🍐 梨子','lízi','lǐzi','lìzi'],['🍎 苹果','píngguǒ','pīngguǒ','píngguó'],['🍉 西瓜','xīguā','xīguǎ','xǐguā'],['🥬 蔬菜','shūcài','sūcài','shùcài'],['🦐 海鲜','hǎixiān','háixiān','hǎixián'],['🍜 面条','miàntiáo','miántiáo','miàntiào'],['🥩 肉','ròu','róu','ruò'],['🛍️ 买','mǎi','mài','mái'],['💬 说','shuō','suō','shuò'],['❔ 为什么','wèishénme','wéishénme','wèishēnme'],['🐑 羊','yáng','yǎng','yàng']]],
-['Черты','Посчитай черты','Напиши знак в воздухе и выбери число черт. Поворот без отрыва руки входит в ту же черту.',[
-['水','4','3','5'],['瓜','5','4','6'],['羊','6','5','7'],['肉','6','4','5'],['果','8','7','9'],['苦','8','9','7'],['甜','11','10','12'],['辣','14','13','15']]],
-['Письмо','Допиши иероглиф','Дорисуй недостающую часть пальцем или мышью. Затем выбери получившийся знак. Балл даётся за выбор, почерк сравни с образцом самостоятельно.',[
-['Фрукты · shuǐguǒ','果','里','田','水果',0],['Горький · kǔ','苦','古','若','苦',1],['Сладкий · tián','甜','舌','甘','甜',2],['Острый · là','辣','辛','束','辣',2],['Сок · zhī','汁','十','汗','果汁',3],['Баранье мясо · yángròu','肉','内','人','羊肉',4]]],
-['Пары','Соедини слова','Выбери конец каждого словосочетания по переводу. В каждой строке можно менять ответ.',[
-['一杯','西瓜汁','стакан арбузного сока'],['一块','面包','кусок хлеба'],['一份','鸡肉炒饭','порция жареного риса с курицей'],['一碗','蔬菜汤','миска овощного супа'],['海鲜','炒面','жареная лапша с морепродуктами'],['羊肉','饺子','пельмени с бараниной']]],
-['Вкусы','Распредели по вкусам','Выбери для каждого продукта самый характерный вкус. Один вкус подходит нескольким продуктам.',[
-['🍋 Лимон','酸'],['🍯 Мёд','甜'],['🌶️ Перец чили','辣'],['☕ Чёрный кофе без сахара','苦'],['🧂 Соль','咸'],['🫚 Свежий имбирь','辣'],['🍬 Карамель','甜'],['🥒 Солёный огурец','咸'],['🍫 Шоколад 100% какао','苦'],['🍶 Уксус','酸']]],
-['Пропуски','Вставь слова','Заполни пропуски по смыслу. Под каждой фразой есть перевод.',[
-['你今天＿了什么？','买','喝','说','Что ты сегодня купил?'],['她＿橙子不好吃。','说','吃','买','Она говорит, что апельсин невкусный.'],['我不喜欢咖啡，＿咖啡很苦。','因为','为什么','有点儿','Я не люблю кофе, потому что он горький.'],['这个橙子＿酸。','有点儿','为什么','因为','Этот апельсин немного кислый.'],['你＿不喝茶？','为什么','因为','有点儿','Почему ты не пьёшь чай?'],['我吃了一＿海鲜炒面。','份','杯','块','Я съел порцию жареной лапши с морепродуктами.'],['他喝了一＿蔬菜汤。','碗','块','个','Он выпил миску овощного супа.'],['西瓜汁很＿。','好喝','好吃','水果','Арбузный сок очень вкусный.']]],
-['Фразы','Составь предложения','Нажимай на слова по порядку. Чтобы вернуть слово, нажми на него в собранной фразе. Знаки препинания добавлять не нужно.',[
-['Я купил две груши.','我 买 了 两个 梨子'],['Этот апельсин немного кислый.','这个 橙子 有点儿 酸'],['Почему ты не пьёшь кофе?','你 为什么 不 喝 咖啡'],['Я выпил стакан арбузного сока.','我 喝 了 一杯 西瓜汁'],['Пельмени с бараниной вкусные?','羊肉 饺子 好吃 吗'],['Я не люблю чай, потому что он горький.','我 不喜欢 喝 茶 因为 茶 很 苦']]]]
-const $=s=>document.querySelector(s),main=$('main'),nav=$('nav'),extra=$('aside'),key='ac1lesson12-v1'
+const zh=["选出正确的拼音。注意声调。","数一数每个汉字有几画，选出正确的数字。","用手指或鼠标补全汉字，再选出完整的字。只给选择题打分。","选择合适的词，组成词组。","这些食物是什么味道的？给每种食物选择一种味道。","选择合适的词填空。","把词语排成句子。再点一次可以撤回。不用加标点。"]
+const groups=[["Пиньинь","Подбери пиньинь","Выбери чтение каждого слова. Обрати внимание на тоны.",[["橙子","chéngzi","chénzi","chěngzi"],["梨子","lízi","lǐzi","lìzi"],["苹果","píngguǒ","pīngguǒ","píngguó"],["西瓜","xīguā","xīguǎ","xǐguā"],["蔬菜","shūcài","sūcài","shùcài"],["海鲜","hǎixiān","háixiān","hǎixián"],["面条","miàntiáo","miántiáo","miàntiào"],["肉","ròu","róu","ruò"],["买","mǎi","mài","mái"],["说","shuō","suō","shuò"],["为什么","wèishénme","wéishénme","wèishēnme"],["羊","yáng","yǎng","yàng"]]],["Черты","Посчитай черты","Посчитай черты каждого иероглифа и выбери число.",[["水","4","3","5"],["瓜","5","4","6"],["羊","6","5","7"],["肉","6","4","5"],["果","8","7","9"],["苦","8","9","7"],["甜","11","10","12"],["辣","14","13","15"]]],["Письмо","Допиши иероглиф","Дорисуй иероглиф пальцем или мышью и выбери готовый знак. Оценивается только выбор.",[["水＿","果","里","田","水果",0],["＿","苦","古","若","苦",1],["＿","甜","舌","甘","甜",2],["＿","辣","辛","束","辣",2],["果＿","汁","十","汗","果汁",3],["羊＿","肉","内","人","羊肉",4]]],["Пары","Соедини слова","Подбери подходящие слова и составь словосочетания.",[["一杯","西瓜汁"],["一块","面包"],["一碗","蔬菜汤"],["一个","橙子"],["一份","鸡肉炒饭"],["两个","苹果"]]],["Вкусы","Распредели по вкусам","Выбери для каждого продукта самый характерный вкус. Один вкус подходит нескольким продуктам.",[["🍋 柠檬","酸"],["🍯 蜂蜜","甜"],["🌶️ 辣椒","辣"],["☕ 黑咖啡","苦"],["🧂 盐","咸"],["🫚 生姜","辣"],["🍬 糖果","甜"],["🥒 腌黄瓜","咸"],["🍫 纯黑巧克力","苦"],["🍶 醋","酸"]]],["Пропуски","Вставь слова","Выбери подходящее слово для каждого пропуска.",[["你今天＿了几个苹果？","买","喝","说"],["她＿橙子不好吃。","说","喝","买"],["我不喜欢咖啡，＿咖啡很苦。","因为","为什么","有点儿"],["这个橙子＿酸。","有点儿","为什么","因为"],["你＿不喝茶？","为什么","因为","有点儿"],["我吃了一＿海鲜炒面。","份","杯","块"],["他喝了一＿蔬菜汤。","碗","块","个"],["西瓜汁很＿。","好喝","好吃","水果"]]],["Фразы","Составь предложения","Нажимай на слова по порядку. Чтобы вернуть слово, нажми на него в собранной фразе. Знаки препинания добавлять не нужно.",[["01","我 买 了 两个 梨子"],["02","这个 橙子 有点儿 酸"],["03","你 为什么 不 喝 咖啡"],["04","我 喝 了 一杯 西瓜汁"],["05","羊肉 饺子 好吃 吗"],["06","我 不喝 咖啡 因为 咖啡 很 苦"]]]]
+const $=s=>document.querySelector(s),main=$('main'),nav=$('nav'),extra=$('aside'),key='ac1lesson12-v2'
 let state={g:0,a:groups.map(g=>g[3].map(()=>'')),ink:[]}
 try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
 const shuffled=a=>{let b=a.slice();for(let i=b.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 const opts=groups.map((g,k)=>g[3].map(q=>{
 if(k===4)return [...'酸咸辣甜苦']
-if(k===3)return ['面包','饺子','蔬菜汤','西瓜汁','炒面','鸡肉炒饭']
+if(k===3)return [['面包','蔬菜汤','西瓜汁'],['西瓜汁','面包','蔬菜汤'],['面包','西瓜汁','蔬菜汤'],['西瓜汁','橙子','茶'],['鸡肉炒饭','苹果','梨子'],['咖啡','蔬菜汤','苹果']][g[3].indexOf(q)]
 let a=k===6?q[1].split(' '):q.slice(1,4),b=shuffled(a)
 if(k===6&&b.join(' ')===q[1])b.reverse()
 return k===1?a.sort((x,y)=>x-y):b}))
-const answer=(k,i)=>state.a[k][i],correct=(k,i)=>answer(k,i)===groups[k][3][i][1]
+const answer=(k,i)=>state.a[k][i],correct=(k,i)=>answer(k,i)===groups[k][3][i][1]||(k===6&&[[],[],['为什么 你 不 喝 咖啡'],[],[],['因为 咖啡 很 苦 我 不喝 咖啡']][i].includes(answer(k,i)))
 function filled(k,i){return !!answer(k,i)&&(k!==6||answer(k,i).split(' ').length===opts[k][i].length)&&(k!==2||state.ink[i]?.some(s=>s.length>1))}
 function total(k){return groups[k][3].filter((q,i)=>filled(k,i)).length}
 function update(){
@@ -91,12 +86,12 @@ if(k===7)return result()
 extra.innerHTML=''
 let [name,title,help,qs]=groups[k]
 main.className=''
-main.innerHTML=`<div class="line" style="border:0"><span class="tag">Задание ${k+1} из 7</span><b id="progress"></b></div><h2>${title}</h2><p>${help}</p><section></section><div role="alert" id="msg"></div><footer><button onclick="go(${k-1})" ${k?'':'disabled'}>← Назад</button><button class="primary" onclick="next()">${k===6?'Узнать результат':'Дальше →'}</button></footer>`
+main.innerHTML=`<div class="line" style="border:0"><span class="tag">Задание ${k+1} из 7</span><b id="progress"></b></div><h2 lang="zh">${zh[k]}</h2><p>${help}</p><section></section><div role="alert" id="msg"></div><footer><button onclick="go(${k-1})" ${k?'':'disabled'}>← Назад</button><button class="primary" onclick="next()">${k===6?'Узнать результат':'Дальше →'}</button></footer>`
 qs.forEach(([q,a,b,c,d],i)=>{
 let row=document.createElement('div')
 row.className='row '+['pin','count','write','pair','taste','gap','order'][k]
 $('section').append(row)
-let prompt=k===1?`<div class="grid" lang="zh">${q}</div>`:k===2?`<div><b>${q}</b><p id="sample${i}"></p><button onclick="erase(${i})">Стереть</button></div><canvas aria-label="Поле для письма" width="216" height="216" class="grid"></canvas>`:k===3?`<div><small>${b}</small><div class="word">${q}<span id="pair${i}"></span></div></div>`:k===5?`<div><div style="font-size:23px" lang="zh">${q}</div><small>${d}</small></div>`:k===6?`<b>${q}</b><div class="tray"></div>`:`<div class="word" style="${k===4?'font-size:19px':''}"><i>${q.split(' ')[0]}</i>${q.slice(q.indexOf(' ')+1)}</div>`
+let prompt=k===1?`<div class="grid" lang="zh">${q}</div>`:k===2?`<div><b>${q}</b><p id="sample${i}"></p><button onclick="erase(${i})">Стереть</button></div><canvas aria-label="Поле для письма" width="216" height="216" class="grid"></canvas>`:k===3?`<div><div class="word">${q}<span id="pair${i}"></span></div></div>`:k===5?`<div><div style="font-size:23px" lang="zh">${q}</div></div>`:k===6?`<b>${q}</b><div class="tray"></div>`:k===0?`<div class="word">${q}</div>`:`<div class="word" style="${k===4?'font-size:25px':''}"><i>${q.split(' ')[0]}</i>${q.slice(q.indexOf(' ')+1)}</div>`
 row.innerHTML=prompt+'<div class="options"></div>'
 if(k===2)pad(row.querySelector('canvas'),i)
 draw(i)
@@ -106,7 +101,7 @@ function draw(i){
 let k=state.g,row=document.querySelectorAll('.row')[i],a=answer(k,i),words=a?a.split(' '):[],used=words.slice()
 row.querySelector('.notice')?.remove();if(k===6)row.querySelector('.tray').innerHTML=words.map((w,j)=>`<button onclick="removeWord(${i},${j})">${w}</button>`).join('')
 if(k===3)$('#pair'+i).textContent=a||'﹍'
-if(k===2)$('#sample'+i).textContent=a?'Твой знак · '+a:''
+if(k===2)$('#sample'+i).textContent=a||''
 row.querySelector('.options').innerHTML=opts[k][i].map((w,j)=>{
 let disabled=k===6&&used.includes(w)
 if(disabled)used.splice(used.indexOf(w),1)
@@ -117,13 +112,14 @@ draw(i);update()}
 function removeWord(i,j){let a=answer(6,i).split(' ');a.splice(j,1);state.a[6][i]=a.join(' ');draw(i);update()}
 function paint(el,i){
 let c=el.getContext('2d');c.clearRect(0,0,216,216)
-c.save();c.beginPath();c.rect(...[[0,0,216,103],[0,77,216,139],[0,0,107,216],[72,0,144,216],[0,0,216,112]][i===3?2:i>3?i-1:i]);c.clip()
-c.font='172px "PingFang SC","Microsoft YaHei",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#163e36';c.fillText(groups[2][3][i][1],108,110);c.restore()
+c.save();c.beginPath();c.rect(...[[0,0,216,103],[0,92,216,124],[0,0,107,216],[72,0,144,216],[0,0,216,112]][i===3?2:i>3?i-1:i]);c.clip()
+c.font='172px KaiTi,STKaiti,"Kaiti SC","LXGW WenKai",serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#163e36';c.fillText(groups[2][3][i][1],108,110);c.restore()
 c.lineCap=c.lineJoin='round';c.lineWidth=7;c.strokeStyle='#da582b'
 for(let s of state.ink[i]||[]){c.beginPath();for(let p of s)c.lineTo(...p);c.stroke()}}
 function erase(i){state.ink[i]=[];paint(document.querySelectorAll('canvas')[i],i);update()}
 function pad(el,i){
 paint(el,i)
+document.fonts.load('172px "LXGW WenKai"',groups[2][3][i][1]).then(()=>paint(el,i)).catch(()=>{})
 function add(e){let r=el.getBoundingClientRect();state.ink[i].at(-1).push([(e.clientX-r.left)*216/r.width,(e.clientY-r.top)*216/r.height]);paint(el,i)}
 el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);(state.ink[i]??=[]).push([]);add(e)}
 el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))add(e)}
@@ -134,7 +130,7 @@ let i=groups[k][3].findIndex((q,i)=>!filled(k,i))
 if(i>=0){if(state.g!==k)go(k)
 let r=document.querySelectorAll('.row')[i];r.scrollIntoView({block:'center'});r.animate([{background:'#ffda98'},{background:'white'}],1400)
 r.querySelector('.notice')?.remove()
-r.insertAdjacentHTML('beforeend','<small class="notice" style="color:#ac3823">'+(k===2?'Дорисуй знак и выбери ответ.':'Заверши этот ответ.')+'</small>');return}}
+r.insertAdjacentHTML('beforeend','<small class="notice" style="color:#ac3823">'+(k===2?'补全汉字，再选择。 · Дорисуй знак и выбери ответ.':'请完成这道题。 · Заверши этот ответ.')+'</small>');return}}
 go(state.g+1)}
 function result(){
 state.date??=new Date().toLocaleDateString('ru-RU');save()
@@ -142,7 +138,7 @@ $('.hero').hidden=true;nav.style.display='none'
 let score=0,n=0,errors=''
 let lines=groups.map(([name,,,qs],k)=>{
 let count=0
-qs.forEach(([q,a,b,c,d],i)=>{n++;if(correct(k,i)){score++;count++}else errors+=`<div class="err">${k===3?b:q}<p>Твой ответ · ${answer(k,i)}</p><strong>Верно · ${k===3?q+a:k===5?q.replace('＿',a):k===2?d:a.replaceAll(' ','')}</strong></div>`})
+qs.forEach(([q,a,b,c,d],i)=>{n++;if(correct(k,i)){score++;count++}else errors+=`<div class="err">${k===6?opts[k][i].join(' · '):q}<p>Твой ответ · ${answer(k,i)}</p><strong>Верно · ${k===3?q+a:k===5?q.replace('＿',a):k===2?d:a.replaceAll(' ','')}</strong></div>`})
 return `<div class="line">${k+1}. ${name}<b>${count} / ${qs.length}</b></div>`}).join('')
 main.className='result'
 main.innerHTML=`<div class="tag">Amazing Chinese 1 · Урок 12</div><h2>Мой результат</h2><small>Закрепление лексики · ${state.date}</small><br><input maxlength="24" placeholder="Твоё имя" aria-label="Твоё имя"><div class="score">${score} из ${n} · ${Math.round(score*100/n)}%</div>${lines}`
